@@ -52,7 +52,7 @@ Backgrounding via opening another app (e.g. Safari) leaves a "◀ Safari"
 breadcrumb in the status bar of subsequent captures — use the home/lock
 button instead.
 
-## The per-locale loop skeleton (python, see Mines v2-raw*/tools/)
+## The per-locale loop skeleton (full version: `scripts/loop_locales_skeleton.py`)
 
 ```python
 for locale in LOCALES:

@@ -6,7 +6,7 @@ first asset delivery failure while still exiting 0, and `--resume` only
 finishes the failed locale. This script is how you find what actually landed.
 
 Usage: python3 verify_asc_screenshots.py <VERSION_ID> <N_SHOTS> [DISPLAY_TYPE ...]
-Example: python3 verify_asc_screenshots.py edeb705f-... 7 APP_IPHONE_67 APP_IPAD_PRO_3GEN_129
+Example: python3 verify_asc_screenshots.py <APP_STORE_VERSION_UUID> 7 APP_IPHONE_67 APP_IPAD_PRO_3GEN_129
 
 Requires the `asc` CLI (rorkai/App-Store-Connect-CLI), authenticated.
 """

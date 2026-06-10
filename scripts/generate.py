@@ -9,6 +9,13 @@ CUSTOMIZE PER APP: the STYLES dict (brand palette backgrounds), the GHOSTS
 dict (decorative elements behind the device), the DEVICES table (per-shot
 device tops, ghost score values), and captions.json (all copy + per-shot
 config — see captions.example.json for the shape).
+
+EXPECTED LAYOUT (siblings of this script's directory; rename via the DEVICES
+'raw'/'out' keys):
+    <parent>/v2-raw/<locale>/<shot>.png        raw iPhone captures
+    <parent>/v2-raw-ipad/<locale>/<shot>.png   raw iPad captures
+    <script dir>/captions.json                 copy + config
+    <script dir>/<locale>/<iphone|ipad>/*.png  framed output
 """
 import json, os, subprocess, sys
 
