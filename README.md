@@ -14,6 +14,11 @@ resubmitted for review in a single day.
 
 The playbook covers six phases, each with a detailed reference:
 
+- **Design principles** — what makes a screenshot convert before any pixel is
+  produced: value-prop-first panel 1, sell the outcome not the feature, one
+  message per shot, the hide-the-copy test, human elements, trust signals,
+  and why the shortest copy wins (it buys the biggest type). Includes a
+  composition pattern library and teardowns of seven real listings
 - **Sizes & devices** — exact capture resolutions (1320×2868 / 2064×2752),
   which simulators produce them natively, ASC display-type mapping, and the
   device-mock CSS values that shipped

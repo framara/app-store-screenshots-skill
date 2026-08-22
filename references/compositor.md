@@ -20,7 +20,14 @@ subset in seconds — copy/design changes never require recapturing.
 - `body` = canvas at exact store size, brand background (solid/gradient per
   shot "style"), optional faint grid texture echoing the app, masked to fade.
 - `.copy` block: eyebrow (dot + small caps), `h1` with one `<span>` per
-  headline line (`display:block; white-space:nowrap`), `.sub`.
+  headline line (`display:block; white-space:nowrap`), `.sub`, and an
+  optional `.trust` line (rating / count / award / honest claim — one per
+  shot, see `design-principles.md` §6). `.trust` sits inside `.copy` so the
+  auto-push pass measures it automatically.
+- Headline accent: exactly one `<em>` per headline, styled by the per-shot
+  `accent` key via the `EM_STYLES` dict — `color` (accent-colored text) or
+  `marker` (highlight block behind the word, `box-decoration-break:clone` so
+  multi-line spans keep their padding). Pick one treatment per set.
 - `.device`: absolutely positioned mock — dark bezel div, rounded screen-wrap
   with `overflow:hidden`, the raw capture as `<img width:100%>`, plus a drawn
   Dynamic Island div on iPhone (sim captures don't include it).
@@ -56,6 +63,26 @@ if (AUTOPUSH) {
 }
 ```
 
+## Extending the template for concept elements
+
+The base template renders one layout: copy block + framed device + ghost. The
+patterns in `design-principles.md` that it does *not* cover yet, and the
+cheapest way to add each:
+
+| Pattern | How to add |
+|---|---|
+| **Frameless panel** (collage, full-bleed photo, cover grid) | per-shot `"device": "none"`; skip the `.device` div and let a `layers` array of absolutely-positioned `<img>` fill the canvas |
+| **Human cutout** | transparent PNG in the ghost layer (`z-index:1`) or above the device (`z-index:3`); it is an authored asset — the simulator can't produce it |
+| **Floating UI chip** | crop a real element out of a capture into its own PNG, absolutely position it over the photo with a soft shadow; keep the numbers consistent with the capture behind it |
+| **Zoomed UI detail** | same raw capture, `object-fit:cover` + negative offsets inside `.screen-wrap`, bezel removed |
+| **Device bleeding off-canvas** | large `deviceTop` + `overflow:hidden` on body (already set); keep `autopush` false or the copy will shove it back on |
+| **Bottom-anchored headline** | `.copy { top:auto; bottom:Npx }` per shot; disable auto-push for that shot |
+| **Cross-panel headline** | plain per-shot copy — just make sure the two shots share `baseSize` so the type matches across the seam |
+| **Comparison table** | a two-column flex block inside `.copy`; strike/grey the "other app" column with the sub color |
+
+All of them stay data-driven: add the key to `captions.json`, branch in the
+template string, never fork `generate.py` per shot.
+
 ## Rendering
 
 ```bash
@@ -76,4 +103,13 @@ files.
 2. Eyeball EN, the longest Latin locale (de or it), and one CJK locale on
    EVERY shot type (cropped, full-device, 3-line headline).
 3. Ghost numbers match the capture's visible numbers per device.
-4. Nothing overlaps: sub vs device, eyebrow width, island vs content.
+4. Nothing overlaps: sub vs device, eyebrow width, island vs content,
+   trust line vs device top.
+5. Did auto-fit shrink any headline below its `baseSize`? That's a copy
+   problem — shorten the line, don't accept smaller type
+   (`design-principles.md` §7).
+6. Exactly one `<em>` per headline, and in each locale it wraps the segment
+   that carries the meaning (not the same line number as English).
+7. View the whole strip at thumbnail size, side by side — that is how the
+   App Store shows it. Layouts, device treatments and headline positions
+   should vary; every panel should still read at 200 px wide.

@@ -1,5 +1,8 @@
 # Writing and localizing captions
 
+Concept first: `references/design-principles.md` decides *what* each shot
+says. This file is about writing and localizing it.
+
 ## Anatomy of one shot's copy
 
 ```
@@ -8,11 +11,24 @@ Minesweeper                          ← headline line 1   (explicit line breaks
 with no edges                        ← headline line 2    stored as an array)
 The farther out you sweep, the more  ← sub: one sentence, wraps freely,
 every tile is worth.                    carries the explanation
+★ 4.8 · 12K ratings                  ← trust: one true signal, own band
 ```
 
-- Headline = the claim. Sub = the proof/detail. Eyebrow = the category.
-- Accent color on ONE headline segment max (`<em>` in the data), e.g. the
-  final line of a 3-line stack: "One board. / Everyone. / *Every day.*"
+- Headline = the claim (the **outcome**, not the feature — the sub may name
+  the feature). Sub = the proof/detail. Eyebrow = the category. Trust = one
+  true signal: rating, install count, award, press, or an honest product
+  claim ("No ads. No subscriptions.").
+- **Shortest wins.** Two to five words per headline line. Short copy is not a
+  style choice — it is what lets the type be huge, and size is attention on
+  a 1320 px-wide canvas viewed at thumbnail size. Cut before you shrink.
+- One message per shot. If a headline needs an "and", it's two shots.
+- Accent on ONE headline segment max (`<em>` in the data), e.g. the final
+  line of a 3-line stack: "One board. / Everyone. / *Every day.*" The accent
+  can be color or a marker-highlight block behind the word (`"accent":
+  "marker"` per shot) — pick one treatment for the whole set.
+  ⚠️ Per locale, the accent must land on the segment that carries the
+  meaning, not on the same *position*. German and Japanese reorder the
+  sentence; blindly `<em>`-ing line 2 in every locale accents a preposition.
 - Voice: calm, direct, short, no exclamation marks, no em dashes, no hype
   adjectives. Read each headline aloud; if it sounds like an ad, cut it.
 - Numbers shown in ghost elements (oversized translucent score, ∞ glyph) must
@@ -50,6 +66,13 @@ Backgrounds rotate through the brand palette with no adjacent repeats.
   for them.
 - Punctuation per script: Chinese comma 「，」, Japanese 「、」「。」 — don't
   paste Latin punctuation into CJK lines.
+- **Trust lines localize too, and they carry facts.** Number formats differ
+  (de "4,8", "12 Tsd."; fr "4,8"; ja 「1.2万」). Ratings and install counts
+  are per-storefront on the App Store — a global average printed in every
+  locale is at best imprecise. Prefer worldwide totals ("300K+ users
+  worldwide") or a claim that is true everywhere; never localize a number
+  into one you can't defend. Press and award names stay in their original
+  language ("Apps We Love", "LIFEHACKER").
 - Languages that will stress the layout: German + Italian (longest words),
   French (longest subs). Spot-check those plus one CJK on EVERY shot type
   after rendering.
@@ -60,7 +83,7 @@ Backgrounds rotate through the brand palette with no adjacent repeats.
 {
   "shots": {
     "01-hero": { "raw": "01-board.png", "style": "cream", "ghost": "dot",
-                  "deviceTop": 935 },
+                  "deviceTop": 935, "accent": "marker" },
     "02-choice": { "raw": "02-cashout.png", "style": "yellow",
                    "ghost": "score", "deviceTop": 1000, "full": true }
   },
@@ -69,8 +92,9 @@ Backgrounds rotate through the brand palette with no adjacent repeats.
   "locales": {
     "de": {
       "01-hero": { "eyebrow": "Tägliches Rätsel",
-                   "h": ["Minesweeper", "ohne Ränder"],
-                   "sub": "Je weiter du kommst, desto mehr ist jede Kachel wert." }
+                   "h": ["Minesweeper", "<em>ohne Ränder</em>"],
+                   "sub": "Je weiter du kommst, desto mehr ist jede Kachel wert.",
+                   "trust": "Keine Werbung. Kein Abo." }
     }
   }
 }

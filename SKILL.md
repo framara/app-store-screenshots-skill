@@ -39,6 +39,9 @@ real-data* capture. Keep three independent layers so each can change cheaply:
 
 ## References (read the one matching your phase)
 
+- `references/design-principles.md` — **read this first, before any capture**:
+  the 7 conversion principles, the composition pattern library, worked
+  teardowns of 7 real listings (`references/examples/`), concept checklist
 - `references/sizes-and-devices.md` — simulators, exact pixel sizes, ASC
   display types, device-mock CSS values, type scale tables
 - `references/captions.md` — caption anatomy, the narrative arc,
@@ -60,11 +63,17 @@ real-data* capture. Keep three independent layers so each can change cheaply:
 
 ## Phase summary
 
-**0 — Plan.** 5–7 shots, caption-led, arc: hook → core choice → retention →
-secondary mode → social → monetization → trust. Background colors rotate
-through the app's own palette, never repeating adjacently. No prices in
-screenshots (they vary by storefront and drift). Captions transcreated per
-locale with explicit line breaks.
+**0 — Plan the concept** (`references/design-principles.md`). Panel 1 is the
+value prop and comes from user research, not the design file. Sell the
+outcome, not the feature. One message per shot. Find the visual hook before
+writing the headline — cover the copy and the idea should still read.
+Humanize where it makes sense. Put a true trust signal (rating, count, award,
+press) in every panel. Shortest copy wins because it buys the biggest type.
+Then: 5–7 shots, arc hook → core choice → retention → secondary mode →
+social → monetization → trust. Backgrounds rotate through the app's own
+palette, never repeating adjacently. No prices in screenshots (they vary by
+storefront and drift). Captions transcreated per locale with explicit line
+breaks.
 
 **1 — Prepare the app.** Add a DEBUG-only launch flag (e.g.
 `-MarketingScreenshots YES`) that: hides store prices behind a neutral
@@ -86,7 +95,9 @@ metrics differ from iPhone — re-probe everything.
 **4 — Frame.** `generate.py` + `captions.json` → headless Chrome at exact
 store resolution. Auto-fit shrinks long headlines; auto-push moves the device
 below wrapping subs. Validate every PNG's dimensions; eyeball the longest
-Latin locale and one CJK locale on every shot type.
+Latin locale and one CJK locale on every shot type. Auto-fit firing is a copy
+smell — if a locale renders below its base size, shorten the headline instead
+of accepting smaller type.
 
 **5 — Upload.** Stage a hardlink tree keyed by ASC locale codes (app
 languages fan out: en serves en-US/GB/AU/CA + all store-only locales).
@@ -102,6 +113,10 @@ submit.
 
 ## Hard-won rules (apply everywhere)
 
+- Concept before capture: if the raw capture only makes sense once the
+  headline is read, re-capture (different state, tighter crop) rather than
+  writing a longer headline. Copy sharpens an idea; it can't rescue one.
+- A trust signal must be true. Never invent ratings, counts, awards or press.
 - Frame-target every tap from `axe describe-ui` output; fixed coordinates
   break across locales and states.
 - The accessibility tree contains ALL layers at once — find a geometric
@@ -118,3 +133,29 @@ submit.
 - Verification is part of every phase: look at the captures with your eyes,
   measure the frames, list the uploads. Every silent failure we hit was
   caught by checking, not by exit codes.
+
+## Final checklist (before submit)
+
+**Concept** (`references/design-principles.md`)
+- [ ] Panel 1 states an outcome a stranger would want, in one line
+- [ ] Cover all copy — the app's purpose still reads
+- [ ] One message per shot, nameable in one sentence, no duplicates
+- [ ] Every panel carries one trust signal, and every one is TRUE
+- [ ] Exactly one accent segment per headline, on the meaning-carrying words
+      in each locale (not the same line number as English)
+- [ ] Strip viewed at thumbnail size: layouts, device treatments and headline
+      positions vary; every panel still reads at 200 px wide
+
+**Craft**
+- [ ] Shot narrative + captions reviewed in all locales (line breaks explicit)
+- [ ] No prices, no system UI artifacts (charging bolt, app-switch breadcrumb,
+      notification banners), clean 9:41 status bar
+- [ ] Raw captures archived in git (NOT regenerable)
+- [ ] All frames exactly store resolution; spot-check longest-copy locales
+      (de, it) and CJK on every shot type
+- [ ] No headline shrunk below its `baseSize` by auto-fit (shorten the copy
+      instead of accepting smaller type)
+
+**Ship**
+- [ ] ASC per-locale verification after upload (count / order / COMPLETE)
+- [ ] Submission items audited before submit

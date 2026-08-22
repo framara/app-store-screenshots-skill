@@ -41,8 +41,10 @@ body {{ font-family:-apple-system,"SF Pro Display","Helvetica Neue","PingFang SC
 .eyebrow .dot {{ width:{dotsize}px; height:{dotsize}px; border-radius:50%; background:{dotcolor}; flex:none; }}
 h1 {{ margin-top:56px; font-size:{hsize}px; line-height:1.04; font-weight:800; letter-spacing:{htrack}; }}
 h1 span {{ display:block; white-space:nowrap; }}
-h1 em {{ font-style:normal; color:var(--accent); }}
+{emcss}
 .sub {{ margin-top:56px; font-size:{subsize}px; line-height:1.34; font-weight:500; max-width:{submax}px; color:{subcolor}; }}
+.trust {{ margin-top:44px; font-size:{eyesize}px; font-weight:700; letter-spacing:.04em;
+  color:{eyecolor}; opacity:.85; white-space:nowrap; }}
 .device {{ position:absolute; left:50%; transform:translateX(-50%); top:{devtop}px; width:{devwidth}px; z-index:2; }}
 .bezel {{ background:#15120e; border-radius:{bezrad}px; padding:{bezpad}px; box-shadow:{shadow}; }}
 .screen-wrap {{ position:relative; border-radius:{scrrad}px; overflow:hidden; }}
@@ -62,6 +64,7 @@ h1 em {{ font-style:normal; color:var(--accent); }}
     <div class="eyebrow"><span class="dot"></span>{eyebrow}</div>
     <h1>{headline}</h1>
     <div class="sub">{sub}</div>
+    {trust}
   </div>
   {ghost}
   <div class="device"><div class="bezel"><div class="screen-wrap">
@@ -78,6 +81,12 @@ h1 em {{ font-style:normal; color:var(--accent); }}
   const eb = document.querySelector('.eyebrow');
   let es = parseFloat(getComputedStyle(eb).fontSize);
   while (eb.scrollWidth > max && es > 24) {{ es -= 2; eb.style.fontSize = es + 'px'; }}
+  // Same for the trust line (it is nowrap and localizes long).
+  const tr = document.querySelector('.trust');
+  if (tr) {{
+    let ts = parseFloat(getComputedStyle(tr).fontSize);
+    while (tr.scrollWidth > max && ts > 22) {{ ts -= 2; tr.style.fontSize = ts + 'px'; }}
+  }}
   // Long-locale subs can wrap an extra line and run under the device. For
   // cropped board shots (bottom bleed by design) push the device down to
   // clear the copy; full-device shots keep their fixed top.
@@ -111,6 +120,16 @@ GHOSTS = {"dot": '<div class="ghost-dot"></div>',
           "score": '<div class="ghost-score">{score}</div>',
           "infinity": '<div class="ghost-infinity">&#8734;</div>',
           "none": ""}
+
+# How the one accented <em> segment of a headline is treated. Pick ONE for the
+# whole set; per-locale, <em> must wrap the segment that carries the meaning.
+EM_STYLES = {
+    "color":  "h1 em { font-style:normal; color:var(--accent); }",
+    "marker": ("h1 em { font-style:normal; color:inherit; background:var(--accent);"
+               " box-decoration-break:clone; -webkit-box-decoration-break:clone;"
+               " padding:.02em .1em; margin:0 -.06em; border-radius:.06em; }"),
+    "none":   "h1 em { font-style:normal; }",
+}
 
 DEVICES = {
     "iphone": dict(W=1320, H=2868, raw="v2-raw", out="iphone",
@@ -148,8 +167,12 @@ for loc in locales:
         st = STYLES[cfg["style"]]
         size = round((CAP["cjkSize"] if loc in CJK else CAP["baseSize"])[shot] * DEV["sizeScale"])
         headline = "".join(f"<span>{line}</span>" for line in c["h"])
+        # Optional per-locale trust line (rating, install count, award, press,
+        # or an honest product claim). Must be TRUE — see design-principles.md.
+        trust = f'<div class="trust">{c["trust"]}</div>' if c.get("trust") else ""
         html = TEMPLATE.format(
-            eyebrow=c["eyebrow"], headline=headline, sub=c["sub"],
+            eyebrow=c["eyebrow"], headline=headline, sub=c["sub"], trust=trust,
+            emcss=EM_STYLES[cfg.get("accent", "color")],
             img=os.path.join(RAW, loc, cfg["raw"]),
             ghost=GHOSTS[cfg["ghost"]].replace("{score}", DEV["score"]),
             devtop=DEV["tops"].get(shot, cfg["deviceTop"]),
