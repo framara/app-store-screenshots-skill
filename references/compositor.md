@@ -108,7 +108,7 @@ files.
 5. Did auto-fit shrink any headline below its `baseSize`? That's a copy
    problem — shorten the line, don't accept smaller type
    (`design-principles.md` §7).
-6. Exactly one `<em>` per headline, and in each locale it wraps the segment
+6. If the template uses an `<em>` accent, in each locale it wraps the segment
    that carries the meaning (not the same line number as English).
 7. View the whole strip at thumbnail size, side by side — that is how the
    App Store shows it. Layouts, device treatments and headline positions

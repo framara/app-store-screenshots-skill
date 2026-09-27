@@ -1,6 +1,6 @@
 ---
 name: app-store-screenshots
-description: "End-to-end playbook for producing localized, caption-framed App Store screenshots (iPhone + iPad) from real simulator captures, then replacing them on App Store Connect. Use when asked to create, localize, redesign, or upload App Store screenshots for an iOS app. Covers capture automation via the accessibility tree, an HTML/CSS frame compositor, ASC upload mapping, and review-submission rebuild."
+description: "Pipeline for App Store screenshots from real simulator captures: per-locale capture automation via the accessibility tree (iPhone + iPad traps), an optional HTML/CSS frame compositor, ASC upload locale mapping + mandatory verification, and review-submission rebuild. Use when capturing, localizing or uploading App Store screenshots. The creative direction is open: the design notes are ideas to draw from, not a required template."
 ---
 
 # App Store Screenshots — capture → frame → upload
@@ -9,9 +9,12 @@ Battle-tested end to end on a shipping game (SAPPER, 2026): 7 shots × 10
 languages × iPhone + iPad = 140 frames, replaced across 39 App Store Connect
 locales and resubmitted for review in one day.
 
-The philosophy: App Store screenshots are **marketing frames, not raw UI** —
-a big localized headline over a device mock containing a *real, localized,
-real-data* capture. Keep three independent layers so each can change cheaply:
+The philosophy: App Store screenshots are **marketing frames, not raw UI**,
+built on *real, localized, real-data* captures. SAPPER used a big headline
+over a device mock; that is one option, not the house style. Pick the visual
+approach that fits each app (frameless, full-bleed, collage, photo, a
+different layout per panel) and adapt `generate.py` or replace it. Whatever
+the look, keep three independent layers so each can change cheaply:
 
 1. **Raw captures** — slow to make, often not regenerable (live data, daily
    seeds). Archive them in git.
@@ -39,9 +42,10 @@ real-data* capture. Keep three independent layers so each can change cheaply:
 
 ## References (read the one matching your phase)
 
-- `references/design-principles.md` — **read this first, before any capture**:
-  the 7 conversion principles, the composition pattern library, worked
-  teardowns of 7 real listings (`references/examples/`), concept checklist
+- `references/design-principles.md` — creative ideas to consult before
+  capture: 7 conversion principles from one studio, a composition pattern
+  library, teardowns of 7 real listings (`references/examples/`). Treat them
+  as heuristics; the app's own identity and the user's taste win.
 - `references/sizes-and-devices.md` — simulators, exact pixel sizes, ASC
   display types, device-mock CSS values, type scale tables
 - `references/captions.md` — caption anatomy, the narrative arc,
@@ -64,16 +68,13 @@ real-data* capture. Keep three independent layers so each can change cheaply:
 ## Phase summary
 
 **0 — Plan the concept** (`references/design-principles.md`). Panel 1 is the
-value prop and comes from user research, not the design file. Sell the
-outcome, not the feature. One message per shot. Find the visual hook before
-writing the headline — cover the copy and the idea should still read.
-Humanize where it makes sense. Put a true trust signal (rating, count, award,
-press) in every panel. Shortest copy wins because it buys the biggest type.
-Then: 5–7 shots, arc hook → core choice → retention → secondary mode →
-social → monetization → trust. Backgrounds rotate through the app's own
-palette, never repeating adjacently. No prices in screenshots (they vary by
-storefront and drift). Captions transcreated per locale with explicit line
-breaks.
+value prop. Useful defaults: sell the outcome, not the feature; one message
+per shot; a visual hook that reads with the copy covered; short copy for big
+type. Trust signals, human imagery, accent treatments, shot count and arc are
+options to weigh per app, not quotas. If the user has a direction, follow it
+over these notes. Two hard constraints: no prices in screenshots (they vary
+by storefront and drift), and captions transcreated per locale with explicit
+line breaks.
 
 **1 — Prepare the app.** Add a DEBUG-only launch flag (e.g.
 `-MarketingScreenshots YES`) that: hides store prices behind a neutral
@@ -140,11 +141,10 @@ submit.
 - [ ] Panel 1 states an outcome a stranger would want, in one line
 - [ ] Cover all copy — the app's purpose still reads
 - [ ] One message per shot, nameable in one sentence, no duplicates
-- [ ] Every panel carries one trust signal, and every one is TRUE
-- [ ] Exactly one accent segment per headline, on the meaning-carrying words
-      in each locale (not the same line number as English)
-- [ ] Strip viewed at thumbnail size: layouts, device treatments and headline
-      positions vary; every panel still reads at 200 px wide
+- [ ] Any trust signal used is TRUE (ratings, counts, awards, press)
+- [ ] If headlines use an accent, it lands on the meaning-carrying words in
+      each locale (not the same line number as English)
+- [ ] Strip viewed at thumbnail size: every panel still reads at 200 px wide
 
 **Craft**
 - [ ] Shot narrative + captions reviewed in all locales (line breaks explicit)

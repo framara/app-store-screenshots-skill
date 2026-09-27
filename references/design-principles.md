@@ -1,8 +1,12 @@
 # Concept design — what makes a screenshot convert
 
 Phase 0 material: decide the *concept* before any capture, caption or CSS.
-The pipeline in this skill renders whatever you feed it; this file decides
-what is worth rendering.
+The pipeline in this skill renders whatever you feed it.
+
+**These are one studio's heuristics, not rules.** Use them to generate and
+pressure-test ideas; skip any that don't fit the app. The user's direction and
+the app's own visual identity override everything here. The one non-negotiable
+is honesty: never invent ratings, counts, awards or press.
 
 Source: "The 7 Principles Behind App Store Screenshots That Print $$$",
 Scrnsht Studio (Pierre-Olivier, [@scrnshtstudio](https://x.com/scrnshtstudio)),
@@ -209,8 +213,8 @@ comparison is unfair or nameable — keep the competitor generic.
 3. Name each panel's single message in one sentence. Any duplicates or
    panels needing two sentences? (#3)
 4. Is there a human, or a reason there isn't? (#5)
-5. Count the trust signals. Zero is a bug; every one must be true. (#6)
+5. Are there trust signals, and is every one true? None is fine if nothing true exists yet. (#6)
 6. Longest headline in the set — can it lose a word? Did auto-fit shrink any
    locale below base size? (#7)
-7. Is the accent segment exactly one per panel, and does the strip vary
+7. If you use accents, is each one on the meaning-carrying word? Does the strip vary
    layout, device treatment and headline position?
