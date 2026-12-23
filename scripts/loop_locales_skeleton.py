@@ -6,13 +6,13 @@ hit shipping this for real: frame-targeted taps, layered-tree state
 assertions, eaten-tap retries, split long-presses, swipe settle checks,
 backgrounding before terminate, and iPad system-language reboots.
 
-Requires: AXe (bundled with brew xcodebuildmcp at
-/opt/homebrew/Cellar/xcodebuildmcp/<ver>/libexec/bundled/axe, or `brew install
+Requires: AXe (bundled with brew mobilebuildmcp at
+/opt/homebrew/Cellar/mobilebuildmcp/<ver>/libexec/bundled/axe, or `brew install
 cameroncooke/axe/axe`).
 """
 import json, subprocess, sys, time
 
-AXE = "axe"                       # or the bundled path inside xcodebuildmcp
+AXE = "axe"                       # or the bundled path inside mobilebuildmcp
 UDID = "SIMULATOR-UDID-HERE"
 APP = "com.example.app"
 RAW = "./raw"                     # output: RAW/<locale>/NN-name.png

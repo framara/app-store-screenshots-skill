@@ -45,8 +45,8 @@ skeleton with all the hardened helpers, and the post-upload verifier.
 ## Prerequisites
 
 - Xcode + iOS simulators (iPhone 6.9" and iPad 13" classes)
-- [XcodeBuildMCP](https://github.com/cameroncooke/XcodeBuildMCP) CLI
-  (`brew install cameroncooke/xcodebuildmcp/xcodebuildmcp`) — UI automation +
+- MobileBuildMCP CLI
+  (`brew install getsentry/xcodebuildmcp/mobilebuildmcp`) — UI automation +
   bundles the AXe binary the capture scripts use
 - [asc CLI](https://github.com/rorkai/App-Store-Connect-CLI), authenticated
 - Google Chrome (headless frame rendering)

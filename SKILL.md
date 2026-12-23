@@ -26,11 +26,11 @@ the look, keep three independent layers so each can change cheaply:
 
 - **Xcode + iOS simulators** for the target devices (iPhone 17 Pro Max class
   for 6.9", iPad Pro 13" class) — captures use `xcrun simctl`.
-- **[XcodeBuildMCP](https://github.com/cameroncooke/XcodeBuildMCP) CLI**
-  (`brew install cameroncooke/xcodebuildmcp/xcodebuildmcp`) — provides
-  element-ref UI automation (`xcodebuildmcp ui-automation snapshot-ui/tap`)
+- **MobileBuildMCP CLI**
+  (`brew install getsentry/xcodebuildmcp/mobilebuildmcp`) — provides
+  element-ref UI automation (`mobilebuildmcp ui-automation snapshot-ui/tap`)
   and **bundles the AXe binary** the capture scripts depend on, at
-  `/opt/homebrew/Cellar/xcodebuildmcp/<ver>/libexec/bundled/axe`.
+  `/opt/homebrew/Cellar/mobilebuildmcp/<ver>/libexec/bundled/axe`.
   (Alternative: install AXe standalone — `brew install cameroncooke/axe/axe`.)
 - **[asc CLI](https://github.com/rorkai/App-Store-Connect-CLI)**, authenticated
   against the App Store Connect API — uploads, localizations, builds, review
